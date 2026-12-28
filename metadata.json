@@ -1,0 +1,6 @@
+{
+  "name": "Psyche Archive",
+  "description": "Multilingual depth-psychology and philosophy journal featuring Carl Jung and Sigmund Freud monographs, news essays, counseling resources, curated YouTube lectures, and emergency anxiety and panic attack relief tools in Chinese, English, Japanese, and Korean.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FBF9F5;
+  --color-limestone: #F2EDE4;
+  --color-parchment: #E8E0D2;
+  --color-hairline: #DDD5C7;
+  --color-ink: #1C1917;
+  --color-ink-secondary: #57534E;
+  --color-ink-muted: #78716C;
+  --color-jung: #9A3412;
+  --color-jung-soft: #F7EFEA;
+  --color-freud: #1E3A8A;
+  --color-freud-soft: #EEF2F8;
+  --color-calm: #1F5242;
+  --color-calm-soft: #ECF2EF;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
+  --font-sans: "DM Sans", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Gentle breathing ring compositor-only transition */
+.breath-orb {
+  will-change: transform, opacity;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-orb {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle horizontal scroll suppression for compact segmented navs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
